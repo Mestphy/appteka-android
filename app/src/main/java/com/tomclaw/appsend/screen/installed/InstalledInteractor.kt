@@ -60,7 +60,7 @@ class InstalledInteractorImpl(
         val request = CheckUpdatesRequest(
             locale = locale.language,
             apps = apps,
-            certs = certs,
+            certs = emptyMap(),
         )
         return api.checkUpdates(request)
             .map { response ->
