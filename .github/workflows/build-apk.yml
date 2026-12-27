@@ -27,13 +27,16 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      - name: Generate temporary keystore
+        run: keytool -genkeypair -v -keystore temp.keystore -alias tempkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Appteka,OU=Dev,O=Dev,L=Algiers,ST=Algiers,C=DZ"
+
       - name: Build APK
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleRelease -PstoreFile=temp.keystore -PstorePassword=android -PkeyAlias=tempkey -PkeyPassword=android
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
-          name: appteka-apk-debug-${{ github.run_id }}
-          path: app/build/outputs/apk/debug/*.apk
+          name: appteka-apk-release-${{ github.run_id }}
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 7
