@@ -45,9 +45,6 @@ enum class InstallState {
 fun installState(installed: InstalledApp, versionCode: Int, editionKey: String?): InstallState {
     return when {
         !installed.isInstalled -> InstallState.NOT_INSTALLED
-        editionKey != null && installed.editionKey != null && installed.editionKey != editionKey ->
-            InstallState.OTHER_EDITION
-
         installed.versionCode < versionCode -> InstallState.OLDER
         installed.versionCode == versionCode -> InstallState.SAME
         else -> InstallState.NEWER
