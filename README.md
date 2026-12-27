@@ -2,7 +2,7 @@
 
 Android client for [Appteka](https://appteka.store), an open marketplace for Android apps from indie developers and the community.
 
-This fork disables the strict publisher signature verification introduced in v24.0 to allow detection of available updates and direct download of APK files even when the application installed on the device has been resigned or modified by the user.
+This fork disables the strict publisher signature verification introduced in v24.0 to allow detection of available updates and direct download of APK files even when the application installed on the device has been re-signed or modified by the user.
 
 <p>
   <a href="https://appteka.store"><img src="https://img.shields.io/badge/dynamic/json?color=32A304&label=Appteka&query=%24.newer.ver_name&url=https%3A%2F%2Fappteka.store%2Fapi%2F1%2Fupdate%3Fbuild%3D1" alt="Appteka" height="20"></a>
